@@ -1,0 +1,2133 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-key="pageTitle">FindExpert.ir | پل ارتباطی دانشگاه و صنعت</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script type="importmap">
+    {
+      "imports": {
+        "@google/genai": "https://aistudiocdn.com/@google/genai@^1.17.0",
+        "jspdf": "https://esm.sh/jspdf@2.5.1",
+        "docx": "https://esm.sh/docx@8.5.0",
+        "marked": "https://esm.sh/marked@12.0.2"
+      }
+    }
+    </script>
+    <style>
+        :root {
+            --primary-color: #005f73;
+            --primary-dark: #004c5c;
+            --secondary-color: #0a9396;
+            --background-color: #f8f9fa;
+            --text-color: #212529;
+            --text-light: #6c757d;
+            --card-bg: #ffffff;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.1);
+            --border-color: #e9ecef;
+            --error-color: #e74c3c;
+            --accent-color: #ee9b00;
+            --accent-hover: #ca8a04;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        body.lang-fa {
+            font-family: 'Vazirmatn', sans-serif;
+            --text-align-start: right;
+            --direction: rtl;
+        }
+        body.lang-en {
+            font-family: 'Poppins', sans-serif;
+            --text-align-start: left;
+            --direction: ltr;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+        header {
+            background: var(--card-bg);
+            box-shadow: var(--shadow-sm);
+            padding: 0.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: box-shadow 0.3s;
+        }
+        header.scrolled {
+            box-shadow: var(--shadow-md);
+        }
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0, 95, 115, 0.2);
+        }
+        .logo-text-container {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+        .logo-main {
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: var(--primary-color);
+        }
+        .logo-sub {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+        
+        /* Navigation & Dropdown */
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.2s;
+            cursor: pointer;
+            position: relative;
+            padding: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--secondary-color);
+        }
+        
+        /* Dropdown Styles */
+        .nav-item-dropdown {
+            position: relative;
+        }
+        .nav-item-dropdown > .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0; /* for RTL */
+            background: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow-lg);
+            width: 240px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.2s ease;
+            padding: 0.5rem;
+            border: 1px solid var(--border-color);
+        }
+        body.lang-en .dropdown-menu {
+            right: auto;
+            left: 0;
+        }
+        .nav-item-dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .dropdown-item {
+            display: block;
+            padding: 0.6rem 1rem;
+            color: var(--text-color);
+            text-decoration: none;
+            border-radius: 6px;
+            transition: background 0.2s;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        .dropdown-item:hover {
+            background-color: #f1f3f4;
+            color: var(--primary-color);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-color);
+        }
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: 0; /* RTL default */
+            width: 280px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            z-index: 2000;
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            overflow-y: auto;
+        }
+        body.lang-en .mobile-menu {
+            right: auto;
+            left: 0;
+            transform: translateX(-100%);
+        }
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        .mobile-menu-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1500;
+            display: none;
+            backdrop-filter: blur(2px);
+        }
+        .mobile-menu-overlay.open {
+            display: block;
+        }
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: block; }
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        #header-search-btn {
+            background: none;
+            border: 1px solid var(--border-color);
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+        }
+        #header-search-btn:hover {
+            background-color: #f1f3f4;
+            border-color: var(--secondary-color);
+        }
+        #header-search-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+        .lang-switcher {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            background: #f1f3f4;
+            padding: 4px;
+            border-radius: 8px;
+        }
+        .lang-switcher button {
+            background: none;
+            border: none;
+            padding: 0.3rem 0.8rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+            font-weight: 500;
+            color: var(--text-light);
+        }
+        .lang-switcher button:hover {
+            color: var(--text-color);
+        }
+        .lang-switcher button.active {
+            background-color: white;
+            color: var(--primary-color);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        main {
+            flex-grow: 1;
+        }
+        
+        /* Page Visibility */
+        .page-content {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+        .page-content.hidden {
+            display: none;
+        }
+
+        .page-section {
+            padding: 4rem 0;
+        }
+        .page-section:nth-child(even) {
+            background-color: #fff;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.25rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-color);
+            margin: 1rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- HOME HERO SECTION --- */
+        .home-hero {
+            position: relative;
+            background: linear-gradient(120deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 6rem 0 8rem; /* Extra padding bottom for overlap */
+            text-align: center;
+            overflow: hidden;
+        }
+        .home-hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.05"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');
+        }
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .home-hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .home-hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .btn-hero-primary {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(238, 155, 0, 0.4);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn-hero-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(238, 155, 0, 0.6);
+        }
+        .btn-hero-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid rgba(255,255,255,0.8);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+        .btn-hero-secondary:hover {
+            background-color: white;
+            color: var(--primary-color);
+        }
+
+        /* --- STATS BANNER --- */
+        .stats-banner {
+            margin-top: -4rem; /* Overlap hero */
+            position: relative;
+            z-index: 20;
+            margin-bottom: 2rem;
+        }
+        .stats-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+        .stat-box h3 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        .stat-box p {
+            color: var(--text-light);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        /* --- VALUE PROPS (New Analysis Section) --- */
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .value-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+        .value-icon {
+            width: 64px;
+            height: 64px;
+            background-color: #e0f2f1;
+            color: var(--secondary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+        .value-icon svg {
+            width: 32px;
+            height: 32px;
+        }
+        .value-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+        .value-card p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* --- BOOK / TOOL GRID STYLES --- */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 3rem;
+            padding: 1rem;
+            justify-items: center;
+        }
+        .book-card {
+            width: 200px;
+            height: 280px;
+            perspective: 1000px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .book-card:hover {
+            transform: translateY(-10px);
+        }
+        .book-cover {
+            width: 100%;
+            height: 100%;
+            background-color: var(--primary-color);
+            border-radius: 5px 15px 15px 5px;
+            box-shadow: 
+                5px 5px 15px rgba(0,0,0,0.2),
+                inset 5px 0 10px rgba(0,0,0,0.1); /* Spine effect */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            border-left: 10px solid rgba(0,0,0,0.2); /* Spine visual */
+        }
+        body.lang-en .book-cover {
+            border-left: 10px solid rgba(0,0,0,0.2);
+            border-radius: 5px 15px 15px 5px;
+        }
+        body.lang-fa .book-cover {
+            border-left: none;
+            border-right: 10px solid rgba(0,0,0,0.2);
+            border-radius: 15px 5px 5px 15px;
+        }
+        .book-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: rgba(255,255,255,0.2);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .book-cover h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.4;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+        .book-cover::after {
+            content: '';
+            position: absolute;
+            top: 0; bottom: 0; left: 10px; width: 2px;
+            background: rgba(255,255,255,0.1);
+        }
+        body.lang-fa .book-cover::after {
+            left: auto; right: 10px;
+        }
+        /* Different colors for books */
+        .book-card:nth-child(1) .book-cover { background: linear-gradient(135deg, #005f73, #0a9396); }
+        .book-card:nth-child(2) .book-cover { background: linear-gradient(135deg, #ae2012, #9b2226); }
+        .book-card:nth-child(3) .book-cover { background: linear-gradient(135deg, #001219, #005f73); }
+        .book-card:nth-child(4) .book-cover { background: linear-gradient(135deg, #e9d8a6, #ee9b00); color: #001219; }
+        .book-card:nth-child(4) .book-icon { background: rgba(0,0,0,0.1); }
+        .book-card:nth-child(5) .book-cover { background: linear-gradient(135deg, #94d2bd, #0a9396); color: #001219; }
+        .book-card:nth-child(5) .book-icon { background: rgba(0,0,0,0.1); }
+
+
+        /* Gatsby Specific Styles */
+        .gatsby-hero {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            padding: 6rem 1rem 4rem;
+            text-align: center;
+        }
+        .gatsby-hero h1 {
+            color: #0c4a6e;
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .gatsby-hero .badge {
+            background-color: rgba(255,255,255,0.8);
+            border: 1px solid #bae6fd;
+            color: #0369a1;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .gatsby-hero .quick-test {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            max-width: 700px;
+            margin: 3rem auto 0;
+            border: 2px solid #e0f2fe;
+        }
+        .gatsby-hero .quick-test h3 {
+            color: #0c4a6e;
+            margin-bottom: 1rem;
+        }
+        .gatsby-input-group {
+            display: flex;
+            gap: 1rem;
+        }
+        @media(max-width: 600px) {
+            .gatsby-input-group { flex-direction: column; }
+        }
+        .gatsby-input-group input {
+            flex: 1;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+        .gatsby-btn-primary {
+            background: linear-gradient(to right, #0284c7, #7c3aed);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            white-space: nowrap;
+        }
+        .gatsby-btn-primary:hover { opacity: 0.9; }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #f1f5f9;
+            transition: transform 0.2s;
+        }
+        .feature-card:hover { transform: translateY(-5px); }
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+        .bg-blue { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+        .bg-purple { background: linear-gradient(135deg, #a855f7, #9333ea); }
+        .bg-indigo { background: linear-gradient(135deg, #6366f1, #4f46e5); }
+        .bg-pink { background: linear-gradient(135deg, #ec4899, #db2777); }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .pricing-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #e2e8f0;
+            position: relative;
+        }
+        .pricing-card.popular {
+            border: 2px solid #3b82f6;
+            transform: scale(1.05);
+            z-index: 1;
+            box-shadow: var(--shadow-lg);
+        }
+        .price { font-size: 2.5rem; font-weight: 700; color: #0f172a; margin: 1rem 0; }
+        .price span { font-size: 1rem; color: #64748b; font-weight: 400; }
+        .features-list { list-style: none; margin: 2rem 0; }
+        .features-list li { margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; color: #334155; }
+        .check-icon { color: #10b981; }
+        .pricing-btn {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: background 0.2s;
+        }
+        .btn-outline { background: white; border: 1px solid #cbd5e1; color: #334155; }
+        .btn-outline:hover { background: #f8fafc; }
+        .btn-fill { background: #0f172a; color: white; }
+        .btn-fill:hover { background: #1e293b; }
+
+        /* Gatsby Tab Styling */
+        .gatsby-tab-btn {
+            border-radius: 20px;
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .gatsby-tab-btn.active {
+            background: linear-gradient(to right, #0284c7, #7c3aed);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* FAQ Accordion Styling */
+        .faq-card {
+            cursor: pointer;
+            transition: box-shadow 0.2s;
+        }
+        .faq-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .faq-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .faq-icon {
+            transition: transform 0.3s;
+        }
+        .faq-card.active .faq-icon {
+            transform: rotate(180deg);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            opacity: 0;
+        }
+        .faq-card.active .faq-answer {
+            margin-top: 1rem;
+            opacity: 1;
+        }
+        
+        /* Reports Section */
+        .reports-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .report-card {
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            position: relative;
+        }
+        .report-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--secondary-color);
+        }
+        .report-card-icon {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+        .report-card-icon svg {
+            width: 60px;
+            height: 60px;
+        }
+        .report-card-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+        }
+        .report-card-content h4 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+        .report-card-links {
+            padding: 0 1.5rem 1.5rem;
+            display: flex;
+            gap: 1rem;
+        }
+        .report-card-links a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--secondary-color);
+            border-radius: 8px;
+            transition: background-color 0.3s, color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            z-index: 2; /* Ensure links are clickable above the card click handler */
+        }
+        .report-card-links a:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        .report-card-links a svg {
+             width: 18px; height: 18px;
+        }
+        /* Hint for interaction */
+        .report-card::after {
+            content: 'Click to Generate';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 0.75rem;
+            background: rgba(0,0,0,0.05);
+            padding: 2px 6px;
+            border-radius: 4px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .report-card:hover::after {
+            opacity: 1;
+        }
+        body.lang-fa .report-card::after {
+            content: 'برای تولید کلیک کنید';
+            right: auto;
+            left: 10px;
+        }
+
+        /* --- Tool Specific Styles --- */
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+        }
+        .form-card h2, .form-card h3 {
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border-color);
+            font-family: inherit; font-size: 1rem; transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(0, 95, 115, 0.2);
+        }
+        textarea { resize: vertical; min-height: 100px; }
+        .button-group { display: flex; gap: 1rem; margin-top: 1.5rem; }
+        button {
+            display: flex; align-items: center; justify-content: center; padding: 0.75rem 1.5rem; border: none;
+            border-radius: 8px; font-size: 1rem; font-weight: 500; cursor: pointer;
+            transition: background-color 0.2s, transform 0.2s; font-family: inherit; gap: 0.5rem;
+        }
+        button:disabled { opacity: 0.6; cursor: not-allowed; }
+        #generate-btn, #findGrantsSubmitBtn, #findRfpsSubmitBtn, #findCustomSubmitBtn, #analyzeGrantBtn, #generateVideoBtn, #generatePostBtn, #findUniSubmitBtn, #generateAcademicBtn { background-color: var(--primary-color); color: white; flex-grow: 1; }
+        #generate-btn:hover:not(:disabled), #findGrantsSubmitBtn:hover:not(:disabled), #findRfpsSubmitBtn:hover:not(:disabled), #findCustomSubmitBtn:hover:not(:disabled), #analyzeGrantBtn:hover:not(:disabled), #generateVideoBtn:hover:not(:disabled), #generatePostBtn:hover:not(:disabled), #findUniSubmitBtn:hover:not(:disabled), #generateAcademicBtn:hover:not(:disabled) { background-color: #003f5c; transform: translateY(-2px); }
+        #clear-btn, #clearGrantsBtn, #clearRfpsBtn, #clearCustomBtn, #clearAdoptBtn, #clearVideoBtn, #clearUniBtn, #clearAcademicBtn { background-color: #ecf0f1; color: var(--text-color); }
+        #clear-btn:hover:not(:disabled), #clearGrantsBtn:hover:not(:disabled), #clearRfpsBtn:hover:not(:disabled), #clearCustomBtn:hover:not(:disabled), #clearAdoptBtn:hover:not(:disabled), #clearVideoBtn:hover:not(:disabled), #clearUniBtn:hover:not(:disabled), #clearAcademicBtn:hover:not(:disabled) { background-color: #bdc3c7; }
+        .output-card { /* position: sticky; top: 100px; */ }
+        #generated-report, #grant-report-container, #rfp-report-container, #custom-report-container, #adopt-report-container, #video-report-container, #uni-report-container, #academic-report-container { 
+            min-height: 300px; padding: 1.5rem; border: 1px dashed var(--border-color); border-radius: 8px; 
+            white-space: pre-wrap; word-wrap: break-word; font-size: 0.95rem; line-height: 1.7; 
+            text-align: var(--text-align-start); direction: var(--direction);
+        }
+        #grant-report-container, #rfp-report-container, #custom-report-container, #adopt-report-container, #uni-report-container, #academic-report-container { margin-bottom: 1.5rem; }
+        .placeholder-text { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; height: 100%; color: #7f8c8d; }
+        .placeholder-text svg { width: 50px; height: 50px; margin-bottom: 1rem; fill: #bdc3c7; }
+        #copy-btn { display: none; position: absolute; top: 1rem; background-color: rgba(255, 255, 255, 0.8); color: var(--text-color); border: 1px solid var(--border-color); padding: 0.5rem 1rem; backdrop-filter: blur(5px); }
+        body.lang-fa #copy-btn { left: 1rem; right: auto; }
+        body.lang-en #copy-btn { right: 1rem; left: auto; }
+        .spinner { width: 20px; height: 20px; border: 2px solid rgba(255, 255, 255, 0.3); border-radius: 50%; border-top-color: #fff; animation: spin 1s ease-in-out infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        #errorDisplay, #grantFinderErrorDisplay, #rfpFinderErrorDisplay, #customFinderErrorDisplay, #adoptFinderErrorDisplay, #videoFinderErrorDisplay, #contentHubErrorDisplay, #uniDirectoryErrorDisplay, #academicErrorDisplay { display: none; color: var(--error-color); background-color: rgba(231, 76, 60, 0.1); padding: 1rem; border-radius: 8px; border: 1px solid var(--error-color); margin-top: 1.5rem; margin-bottom: 1.5rem; text-align: left; direction: ltr; }
+        
+        /* Example Tags */
+        .example-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: -1rem;
+            margin-bottom: 1.5rem;
+        }
+        .example-tag-btn {
+            background-color: #e9ecef;
+            color: #495057;
+            padding: 0.25rem 0.75rem;
+            font-size: 0.8rem;
+            border-radius: 12px;
+            border: 1px solid #dee2e6;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+        }
+        .example-tag-btn:hover {
+            background-color: #ced4da;
+            border-color: #adb5bd;
+            color: var(--text-color);
+        }
+
+        /* Export Buttons */
+        .export-buttons-group {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+        .action-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1rem;
+            background-color: white;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .action-btn:hover {
+            background-color: #f1f3f4;
+            border-color: #ced4da;
+            color: var(--primary-color);
+        }
+        .action-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* --- Dashboard Styles --- */
+        #page-dashboard {
+            padding: 2rem 0;
+        }
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+        }
+        @media (max-width: 800px) {
+            .dashboard-container { grid-template-columns: 1fr; }
+        }
+        .dashboard-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .dashboard-main {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .profile-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            background: #e2e8f0;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #64748b;
+        }
+        .profile-name { font-weight: 700; font-size: 1.2rem; color: #0f172a; }
+        .profile-role { color: #64748b; font-size: 0.9rem; margin-bottom: 1.5rem; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .stat-item {
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .stat-value { font-size: 1.5rem; font-weight: 700; color: var(--primary-color); display: block; }
+        .stat-label { font-size: 0.8rem; color: #64748b; }
+        
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .history-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.2s;
+        }
+        .history-item:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+        .history-content h4 { font-size: 1rem; font-weight: 600; margin-bottom: 0.25rem; color: #334155; }
+        .history-content p { font-size: 0.85rem; color: #64748b; }
+        .history-meta { text-align: end; font-size: 0.8rem; color: #94a3b8; }
+        .tag {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .tag.blue { background: #e0f2fe; color: #0369a1; }
+        .tag.green { background: #dcfce7; color: #15803d; }
+        .tag.purple { background: #f3e8ff; color: #7e22ce; }
+
+        /* --- Chatbot Styles --- */
+        #chat-toggle-btn {
+            position: fixed;
+            bottom: 2rem;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            cursor: pointer;
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease-in-out;
+        }
+        #chat-toggle-btn:hover {
+            transform: scale(1.1);
+        }
+        #chat-toggle-btn svg { width: 32px; height: 32px; }
+        body.lang-en #chat-toggle-btn { right: 2rem; }
+        body.lang-fa #chat-toggle-btn { left: 2rem; }
+
+        #chat-container {
+            position: fixed;
+            bottom: 6.5rem;
+            width: 90vw;
+            max-width: 400px;
+            height: 70vh;
+            max-height: 600px;
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 1000;
+            transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            transform: scale(0.5);
+            opacity: 0;
+            visibility: hidden;
+        }
+        body.lang-en #chat-container { right: 2rem; transform-origin: bottom right; }
+        body.lang-fa #chat-container { left: 2rem; transform-origin: bottom left; }
+        #chat-container.visible {
+            transform: scale(1);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        #chat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            background-color: var(--primary-color);
+            color: white;
+            flex-shrink: 0;
+        }
+        #chat-header h3 { font-size: 1.2rem; font-weight: 600; }
+        #chat-close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            line-height: 1;
+            cursor: pointer;
+            padding: 0;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+        #chat-close-btn:hover { opacity: 1; }
+
+        #chat-messages {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .chat-message {
+            max-width: 85%;
+            padding: 0.75rem 1rem;
+            border-radius: 18px;
+            line-height: 1.5;
+            word-wrap: break-word;
+        }
+        .chat-message.user {
+            background-color: var(--primary-color);
+            color: white;
+            align-self: flex-end;
+        }
+        body.lang-fa .chat-message.user {
+             border-bottom-left-radius: 4px;
+             align-self: flex-start;
+        }
+         body.lang-en .chat-message.user {
+             border-bottom-right-radius: 4px;
+             align-self: flex-end;
+        }
+
+        .chat-message.ai {
+            background-color: #e9ecef;
+            color: var(--text-color);
+            align-self: flex-start;
+        }
+        body.lang-fa .chat-message.ai {
+             border-bottom-right-radius: 4px;
+             align-self: flex-end;
+        }
+         body.lang-en .chat-message.ai {
+             border-bottom-left-radius: 4px;
+             align-self: flex-start;
+        }
+        .chat-message.ai p:last-child {
+            margin-bottom: 0;
+        }
+        
+        #chat-loading {
+            padding: 0.5rem 1rem;
+            align-self: flex-start;
+        }
+        body.lang-fa #chat-loading { align-self: flex-end; }
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+        .typing-indicator span {
+            width: 8px;
+            height: 8px;
+            background-color: #bdc3c7;
+            border-radius: 50%;
+            animation: typing 1s infinite;
+        }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typing { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+        #chat-form {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem;
+            border-top: 1px solid var(--border-color);
+            background-color: #fff;
+            flex-shrink: 0;
+        }
+        #chat-input {
+            flex-grow: 1;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 0.6rem 1rem;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+        #chat-input:focus {
+            outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 2px rgba(0, 95, 115, 0.2);
+        }
+        #chat-send-btn {
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            padding: 0.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.2s;
+        }
+        #chat-send-btn:hover { color: var(--secondary-color); }
+        #chat-send-btn svg { width: 24px; height: 24px; }
+        body.lang-fa #chat-send-btn { transform: scaleX(-1); }
+
+
+        footer {
+            background-color: var(--primary-color);
+            color: #fff;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: auto;
+        }
+
+        /* --- Search Modal Styles --- */
+        #search-modal-overlay, #report-modal-overlay, #tool-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            padding-top: 5vh; /* Reduced padding top */
+            animation: fadeIn 0.3s;
+        }
+        #search-modal-overlay.hidden, #report-modal-overlay.hidden, #tool-modal-overlay.hidden {
+            display: none;
+        }
+        #search-modal-container, #report-modal-container, #tool-modal-container {
+            width: 90%;
+            max-width: 800px;
+            background-color: white;
+            border-radius: 12px;
+            padding: 2rem;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            animation: slideIn 0.3s;
+        }
+        @keyframes slideIn {
+            from { transform: translateY(-30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        #search-modal-header, #report-modal-header, #tool-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #e9ecef;
+            padding-bottom: 1rem;
+        }
+        #search-modal-header h2, #report-modal-header h2, #tool-modal-header h2 { 
+            font-size: 1.5rem; 
+            color: var(--primary-color); 
+        }
+        #search-modal-close-btn, #report-modal-close-btn, #tool-modal-close-btn { 
+            background: none; 
+            border: none; 
+            color: #ccc; 
+            cursor: pointer; 
+            font-size: 2rem; 
+        }
+        #search-modal-close-btn:hover, #report-modal-close-btn:hover, #tool-modal-close-btn:hover { color: var(--error-color); }
+        
+        #tool-modal-body {
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+        /* Hide tool sections by default in modal */
+        .tool-content.hidden { display: none; }
+        
+        #search-modal-form {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            background-color: rgba(255,255,255, 0.1);
+            border: 1px solid rgba(255,255,255, 0.2);
+            padding: 0.5rem;
+            border-radius: 12px;
+        }
+        #search-modal-input {
+            flex-grow: 1;
+            background: transparent;
+            border: 1px solid #ccc;
+            outline: none;
+            color: var(--text-color);
+            font-family: inherit;
+            font-size: 1.1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+        
+        #search-modal-content {
+            margin-top: 2rem;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+        /* Report Modal Styles */
+        #report-input {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            min-height: 120px;
+            margin-bottom: 1.5rem;
+            font-family: inherit;
+            font-size: 1rem;
+            resize: vertical;
+        }
+        #report-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 95, 115, 0.2);
+        }
+        #report-output {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: #f8fafc;
+            border-radius: 8px;
+            border: 1px dashed var(--border-color);
+            min-height: 200px;
+            white-space: pre-wrap;
+            line-height: 1.7;
+        }
+        #report-generate-btn {
+            background-color: var(--primary-color);
+            color: white;
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+        }
+        #report-generate-btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+    </style>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="lang-fa">
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobile-menu-overlay"></div>
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="#home" class="nav-link mobile-link active" data-target="home">خانه</a>
+        <a href="#gatsby" class="nav-link mobile-link" data-target="gatsby">دستیار پژوهش (Gatsby)</a>
+        <a href="#dashboard" class="nav-link mobile-link" data-target="dashboard" data-key="navDashboard">داشبورد</a>
+        <hr style="border:0; border-top:1px solid #eee;">
+        <div style="padding: 0.5rem 0; font-weight:bold; color:var(--primary-color);" data-key="toolsSectionTitle">ابزارهای هوشمند</div>
+        <a href="#" class="nav-link mobile-tool-link" data-tool-id="uni" data-key="accordionUniTitle">دایرکتوری دانشگاه‌ها</a>
+        <a href="#" class="nav-link mobile-tool-link" data-tool-id="grant" data-key="accordion2Title">یابنده کمک هزینه</a>
+        <a href="#" class="nav-link mobile-tool-link" data-tool-id="rfp" data-key="accordion3Title">فراخوان یاب</a>
+        <a href="#" class="nav-link mobile-tool-link" data-tool-id="proposal" data-key="accordion1Title">دستیار پروپوزال</a>
+        <a href="#" class="nav-link mobile-tool-link" data-tool-id="video" data-key="accordion6Title">تولید ویدیو</a>
+    </div>
+
+    <header>
+        <div class="header-content">
+            <div class="logo" id="logo-btn">
+                <div class="logo-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                </div>
+                <div class="logo-text-container">
+                    <span class="logo-main" data-key="brandNameMain">فایند اکسپرت</span>
+                    <span class="logo-sub" data-key="brandNameSub">FindExpert.ir</span>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a href="#home" class="nav-link active" data-target="home">خانه</a>
+                <a href="#gatsby" class="nav-link" data-target="gatsby">دستیار پژوهش (Gatsby)</a>
+                <a href="#dashboard" class="nav-link" data-target="dashboard" data-key="navDashboard">داشبورد</a>
+                
+                <!-- Tools Dropdown -->
+                <div class="nav-item-dropdown">
+                    <a href="#" class="nav-link">
+                        <span data-key="toolsSectionTitle">ابزارهای هوشمند</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a href="#" class="dropdown-item tool-link" data-tool-id="uni" data-key="accordionUniTitle">دایرکتوری دانشگاه‌ها</a>
+                        <a href="#" class="dropdown-item tool-link" data-tool-id="grant" data-key="accordion2Title">یابنده کمک هزینه</a>
+                        <a href="#" class="dropdown-item tool-link" data-tool-id="rfp" data-key="accordion3Title">فراخوان یاب</a>
+                        <a href="#" class="dropdown-item tool-link" data-tool-id="proposal" data-key="accordion1Title">دستیار پروپوزال</a>
+                        <a href="#" class="dropdown-item tool-link" data-tool-id="video" data-key="accordion6Title">تولید ویدیو با هوش مصنوعی</a>
+                    </div>
+                </div>
+            </nav>
+            <div class="header-actions">
+                <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+                <button id="header-search-btn" aria-label="Open search">
+                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                </button>
+                <div class="lang-switcher">
+                    <button id="lang-fa" data-lang="fa">فارسی</button>
+                    <button id="lang-en" data-lang="en">English</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Home Page (FindExpert) -->
+        <div id="page-home" class="page-content">
+            
+            <!-- Modern Hero Section -->
+            <section class="home-hero">
+                <div class="container">
+                    <div class="hero-content">
+                        <h1 data-key="heroTitle">تقویت ارتباط دانشگاه و صنعت</h1>
+                        <p data-key="heroSubtitle">ارتباط ضعیف دانشگاه و صنعت یک چالش است. ما با ابزارهای هوش مصنوعی این شکاف را پر می‌کنیم.</p>
+                        <div class="hero-buttons">
+                            <a href="#tools-section" class="btn-hero-primary" data-key="heroBtnStart">شروع کنید</a>
+                            <a href="#reports-section" class="btn-hero-secondary" data-key="heroBtnReports">مشاهده گزارشات</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats Banner -->
+            <section class="stats-banner">
+                <div class="container">
+                    <div class="stats-container">
+                        <div class="stat-box">
+                            <h3>86k+</h3>
+                            <p data-key="stat1Label">اعضای هیئت علمی</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3>7%</h3>
+                            <p data-key="stat2Label">مشارکت در صنعت</p>
+                        </div>
+                        <div class="stat-box">
+                            <h3>∞</h3>
+                            <p data-key="stat3Label">پتانسیل رشد</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Value Proposition (New Analysis) -->
+            <section class="page-section">
+                <div class="container">
+                    <h2 class="section-title" data-key="sectionWhy">چرا فایند اکسپرت؟</h2>
+                    <div class="value-grid">
+                        <div class="value-card">
+                            <div class="value-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10z"/></svg>
+                            </div>
+                            <h3 data-key="value1Title">رفع شکاف ارتباطی</h3>
+                            <p data-key="value1Desc">با ایجاد یک پلتفرم متمرکز، موانع بوروکراتیک را حذف کرده و دسترسی مستقیم صنعت به دانشگاه را فراهم می‌کنیم.</p>
+                        </div>
+                        <div class="value-card">
+                            <div class="value-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2.05v3.03c3.39.49 6 3.39 6 6.92 0 .9-.18 1.75-.5 2.54l2.63 1.53c.56-1.24.87-2.6.87-4.07 0-5.53-4.48-10-10-10zM7 3.34c-3.53.96-6 4.05-6 7.66 0 1.47.31 2.83.87 4.07l2.63-1.53c-.32-.79-.5-1.64-.5-2.54 0-3.53 2.61-6.43 6-6.92V1.05M19 13h-2V9h-2v4H5v2h10v4h2v-4h2v-2z"/></svg>
+                            </div>
+                            <h3 data-key="value2Title">شتاب‌دهی به نوآوری</h3>
+                            <p data-key="value2Desc">ابزارهای هوش مصنوعی ما به پژوهشگران کمک می‌کند تا سریع‌تر ایده‌ها را به پروژه‌های عملی تبدیل کنند.</p>
+                        </div>
+                        <div class="value-card">
+                            <div class="value-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                            </div>
+                            <h3 data-key="value3Title">استاندارد جهانی</h3>
+                            <p data-key="value3Desc">الگوبرداری از موفق‌ترین مدل‌های جهانی مانند انگلستان و فنلاند برای بومی‌سازی پیشرفت.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOOLS SECTION (REMODELED TO BOOKS) -->
+            <section class="page-section" id="tools-section">
+                <div class="container">
+                    <h2 class="section-title" data-key="toolsSectionTitle">ابزارهای هوشمند</h2>
+                    
+                    <div class="books-grid">
+                        <!-- Book 1: Uni Directory -->
+                        <div class="book-card" data-tool-id="uni">
+                            <div class="book-cover">
+                                <div class="book-icon"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72l5 2.73 5-2.73v3.72z"/></svg></div>
+                                <h3 data-key="accordionUniTitle">دایرکتوری دانشگاه‌های ایران</h3>
+                            </div>
+                        </div>
+
+                        <!-- Book 2: Grant Finder -->
+                        <div class="book-card" data-tool-id="grant">
+                            <div class="book-cover">
+                                <div class="book-icon"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg></div>
+                                <h3 data-key="accordion2Title">یابنده کمک هزینه</h3>
+                            </div>
+                        </div>
+
+                        <!-- Book 3: RFP Finder -->
+                        <div class="book-card" data-tool-id="rfp">
+                            <div class="book-cover">
+                                <div class="book-icon"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg></div>
+                                <h3 data-key="accordion3Title">فراخوان یاب</h3>
+                            </div>
+                        </div>
+
+                        <!-- Book 4: Proposal Assistant -->
+                        <div class="book-card" data-tool-id="proposal">
+                            <div class="book-cover">
+                                <div class="book-icon"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg></div>
+                                <h3 data-key="accordion1Title">دستیار پروپوزال</h3>
+                            </div>
+                        </div>
+
+                        <!-- Book 5: Video Generator -->
+                        <div class="book-card" data-tool-id="video">
+                            <div class="book-cover">
+                                <div class="book-icon"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg></div>
+                                <h3 data-key="accordion6Title">تولید ویدیو با هوش مصنوعی</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page-section" id="reports-section">
+                <div class="container">
+                    <h2 class="section-title" data-key="reportsSectionTitle">گزارشات و اسناد پروژه</h2>
+                    <div class="reports-grid">
+                        <!-- Report Card: Game Theory -->
+                        <div class="report-card" data-report-type="game_theory">
+                            <div class="report-card-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M22 11V3h-7v3H9V3H2v8h7V8h2v3h11zm-11 2H9v7h2v-7zm2 0h7v7h-7v-7z"/></svg>
+                            </div>
+                            <div class="report-card-content"><h4 data-key="reportCard1Title">تحلیل نظریه بازی‌ها</h4></div>
+                            <div class="report-card-links">
+                                <a href="https://docs.google.com/document/d/1MLygO8ZIeMVWlMSLjTHSCpTxHtslP_Ub/edit?usp=drivesdk&ouid=109257567653816211530&rtpof=true&sd=true" target="_blank" onclick="event.stopPropagation()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg><span data-key="linkDocument">سند</span></a>
+                                <a href="https://www.slidespilot.com/s/p/vVMQYmR6Mj" target="_blank" onclick="event.stopPropagation()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v14h14V5H5zm2 2h10v2H7V7zm0 4h10v2H7v-2zm0 4h7v2H7v-2z"/></svg><span data-key="linkSlides">اسلاید</span></a>
+                            </div>
+                        </div>
+                        <!-- Report Card: Business Plan -->
+                        <div class="report-card" data-report-type="business_plan">
+                            <div class="report-card-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+                            </div>
+                            <div class="report-card-content"><h4 data-key="reportCard2Title">طرح کسب و کار (Business Plan)</h4></div>
+                            <div class="report-card-links">
+                                 <a href="https://docs.google.com/document/d/1b64_V15YPLj-emiagHI8Npoj-RSzw8Ap/edit?usp=drivesdk&ouid=109257567653816211530&rtpof=true&sd=true" target="_blank" onclick="event.stopPropagation()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg><span data-key="linkDocument">سند</span></a>
+                                 <a href="https://www.slidespilot.com/s/p/yg9zQ6y60P" target="_blank" onclick="event.stopPropagation()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v14h14V5H5zm2 2h10v2H7V7zm0 4h10v2H7v-2zm0 4h7v2H7v-2z"/></svg><span data-key="linkSlides">اسلاید</span></a>
+                            </div>
+                        </div>
+                        <!-- Report Card: Pitch Deck -->
+                        <div class="report-card" data-report-type="pitch_deck">
+                             <div class="report-card-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6.47V18h16V8.95l-8-5.48-8 3zM2 19h20v2H2z"/></svg>
+                            </div>
+                            <div class="report-card-content"><h4 data-key="reportCard3Title">ارائه سرمایه‌گذار (Pitch Deck)</h4></div>
+                            <div class="report-card-links">
+                                 <a href="https://docs.google.com/document/d/1QmY_cFJJRTtyCXEX7_fjIw9CoLv4UO_2/edit?usp=drivesdk&ouid=109257567653816211530&rtpof=true&sd=true" target="_blank" onclick="event.stopPropagation()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg><span data-key="linkDocument">سند</span></a>
+                                 <a href="https://www.slidespilot.com/s/p/wJ0YOXdynD" target="_blank" onclick="event.stopPropagation()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v14h14V5H5zm2 2h10v2H7V7zm0 4h10v2H7v-2zm0 4h7v2H7v-2z"/></svg><span data-key="linkSlides">اسلاید</span></a>
+                            </div>
+                        </div>
+                        <!-- Report Card: Proposal -->
+                        <div class="report-card" data-report-type="project_proposal">
+                            <div class="report-card-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M15 2H9v2h6V2zm-2 4H7v2h6V6zm4 0h-2v2h2V6zM5 6H3v2h2V6zm14 8v-2h-2v2h2zm-4 4v-2h-2v2h2zm-4 0v-2H9v2h2zm-4 0v-2H5v2h2zm-2-4H3v2h2v-2zm8-2h-2v2h2v-2zm-6-2H5v2h2v-2zM9 18H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-12h-2v2h2V6z"/></svg>
+                            </div>
+                            <div class="report-card-content"><h4 data-key="reportCard4Title">پروپوزال پروژه</h4></div>
+                            <div class="report-card-links">
+                                 <a href="https://docs.google.com/document/d/1icEObAopwZl5yWI21KD-SlAirqyTeDKt/edit?usp=drivesdk&ouid=109257567653816211530&rtpof=true&sd=true" target="_blank" onclick="event.stopPropagation()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg><span data-key="linkDocument">سند</span></a>
+                                 <a href="https://www.slidespilot.com/s/p/dRnXO61O94" target="_blank" onclick="event.stopPropagation()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1 2v14h14V5H5zm2 2h10v2H7V7zm0 4h10v2H7v-2zm0 4h7v2H7v-2z"/></svg><span data-key="linkSlides">اسلاید</span></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- NEW PAGE: Gatsby Research Assistant -->
+        <div id="page-gatsby" class="page-content hidden">
+            <!-- Hero Section -->
+            <section class="gatsby-hero">
+                <div class="badge">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14h-2v-2h2v2zm0-4h-2V7h2v5z"/></svg>
+                    با قدرت هوش مصنوعی پیشرفته
+                </div>
+                <h1 data-key="gatsbyHeroTitle">دستیار هوش مصنوعی برای تحقیقات علمی</h1>
+                <p style="font-size: 1.25rem; color: #475569; max-width: 600px; margin: 0 auto 2rem;" data-key="gatsbyHeroSubtitle">
+                    از تولید ایده تا انتشار مقاله، همه چیز را با هوش مصنوعی سریع‌تر و بهتر انجام دهید
+                </p>
+                <div style="display: flex; justify-content: center; gap: 1rem; margin-bottom: 2rem;">
+                    <a href="#live-demo" class="gatsby-btn-primary" style="text-decoration: none;" data-key="gatsbyHeroBtnStart">شروع رایگان</a>
+                    <button class="btn-outline" style="padding: 1rem 2rem; border-radius: 8px;" data-key="gatsbyHeroBtnDemo">مشاهده دمو</button>
+                </div>
+                
+                <!-- Quick Test -->
+                <div class="quick-test">
+                    <h3 data-key="gatsbyQuickTestTitle">تست سریع: موضوع تحقیق خود را وارد کنید</h3>
+                    <div class="gatsby-input-group">
+                        <input type="text" id="quick-test-input" data-key-placeholder="gatsbyQuickTestPlaceholder" placeholder="مثال: یادگیری عمیق در پزشکی">
+                        <button class="gatsby-btn-primary" id="quick-test-btn" data-key="gatsbyQuickTestBtn">تولید ایده‌ها</button>
+                    </div>
+                    <p style="font-size: 0.9rem; color: #64748b; margin-top: 1rem;" data-key="gatsbyQuickTestNote">یا برای دموی کامل به پایین بروید</p>
+                </div>
+            </section>
+
+            <!-- Features Grid -->
+            <section class="page-section">
+                <div class="container">
+                    <h2 class="section-title" data-key="featuresTitle">ویژگی‌های قدرتمند برای محققان و نوآوران</h2>
+                    <p style="text-align: center; color: #64748b; margin-bottom: 3rem;" data-key="featuresSubtitle">ابزارهای جامع برای تسریع فرآیند تحقیق شما</p>
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon bg-blue">
+                                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2a7 7 0 017 7c0 2.38-1.19 4.47-3 5.74V17a2 2 0 01-2 2H10a2 2 0 01-2-2v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 017-7z"></path></svg>
+                            </div>
+                            <h3 data-key="feature1Title">تولید ایده‌های تحقیقاتی نوآورانه</h3>
+                            <p style="color: #64748b; font-size: 0.95rem;" data-key="feature1Desc">شکاف‌های تحقیقاتی را شناسایی کرده و راه‌حل‌های نوآورانه ارائه دهید</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon bg-purple">
+                                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                            </div>
+                            <h3 data-key="feature2Title">نگارش مقالات علمی</h3>
+                            <p style="color: #64748b; font-size: 0.95rem;" data-key="feature2Desc">مقالات کامل با منابع، نمودارها و معادلات تولید کنید</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon bg-indigo">
+                                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </div>
+                            <h3 data-key="feature3Title">تهیه اسناد اختراع</h3>
+                            <p style="color: #64748b; font-size: 0.95rem;" data-key="feature3Desc">اسناد ثبت اختراع جامع به 11 زبان مختلف</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon bg-pink">
+                                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                            </div>
+                            <h3 data-key="feature4Title">مرور سیستماتیک و متاآنالیز</h3>
+                            <p style="color: #64748b; font-size: 0.95rem;" data-key="feature4Desc">تحلیل و ترکیب ادبیات تحقیقاتی به صورت خودکار</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How It Works (Updated for Interactivity) -->
+            <section class="page-section" style="background-color: #f8fafc;">
+                <div class="container">
+                    <h2 class="section-title" data-key="processTitle">فرآیند تحقیق خود را با کلیک‌های ساده مدیریت کنید</h2>
+                    <p style="text-align: center; margin-bottom: 3rem;" data-key="processSubtitle">سه مسیر ساده برای شروع کار با گتسبی</p>
+                    
+                    <div id="process-tabs" style="display: flex; justify-content: center; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;">
+                        <button class="gatsby-btn-primary gatsby-tab-btn active" data-tab="innovator" id="btn-process-innovator" data-key="processTabInnovator">مبتکر گتسبی</button>
+                        <button class="btn-outline gatsby-tab-btn" data-tab="author" id="btn-process-author" data-key="processTabAuthor">نویسنده گتسبی</button>
+                        <button class="btn-outline gatsby-tab-btn" data-tab="reviewer" id="btn-process-reviewer" data-key="processTabReviewer">بازبین گتسبی</button>
+                    </div>
+
+                    <div id="process-steps-container" style="background: white; padding: 2rem; border-radius: 12px; border: 1px solid #e2e8f0; text-align: center;">
+                        <p id="process-description" style="margin-bottom: 2rem; font-size: 1.1rem; color: #475569;">
+                            اجازه دهید مبتکر گتسبی قبل از شروع کار بر روی مقالات تحقیقاتی یا پیش‌نویس ثبت اختراع، ایده‌های اصیل تولید کند.
+                        </p>
+                        <div class="steps-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+                            <!-- Steps generated by JS -->
+                            <div style="padding: 1.5rem; background: #f0f9ff; border-radius: 8px;">
+                                <div style="font-weight: 700; font-size: 1.5rem; color: #0284c7; margin-bottom: 0.5rem;">1</div>
+                                <p style="font-weight: 500;">موضوع تحقیق خود را وارد کنید</p>
+                            </div>
+                            <div style="padding: 1.5rem; background: #fdf4ff; border-radius: 8px;">
+                                <div style="font-weight: 700; font-size: 1.5rem; color: #a855f7; margin-bottom: 0.5rem;">2</div>
+                                <p style="font-weight: 500;">تحلیل مسئله و حل مشکل</p>
+                            </div>
+                            <div style="padding: 1.5rem; background: #eef2ff; border-radius: 8px;">
+                                <div style="font-weight: 700; font-size: 1.5rem; color: #6366f1; margin-bottom: 0.5rem;">3</div>
+                                <p style="font-weight: 500;">تولید و پیاده‌سازی راه‌حل</p>
+                            </div>
+                            <div style="padding: 1.5rem; background: #fdf2f8; border-radius: 8px;">
+                                <div style="font-weight: 700; font-size: 1.5rem; color: #db2777; margin-bottom: 0.5rem;">4</div>
+                                <p style="font-weight: 500;">تولید مقاله یا ثبت اختراع</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- LIVE DEMO SECTION (Moved Tool) -->
+            <section class="page-section" id="live-demo">
+                <div class="container">
+                    <h2 class="section-title">تجربه زنده گتسبی</h2>
+                    <p style="text-align: center; margin-bottom: 2rem;">ویژگی‌های گتسبی را به صورت رایگان امتحان کنید</p>
+                    
+                    <div class="main-grid">
+                        <div class="card form-card">
+                            <h2 data-key="academicToolFormTitle">دستیار پژوهش دانشگاهی</h2>
+                            <p style="margin-bottom: 1.5rem;" data-key="academicToolFormSubtitle">ابزارهای هوش مصنوعی برای کمک در مراحل مختلف پژوهش دانشگاهی.</p>
+                            <form id="academic-form">
+                                <div class="form-group">
+                                    <label for="academicTask" data-key="academicFormLabelTask">من نیاز به کمک دارم در:</label>
+                                    <select id="academicTask">
+                                        <option value="idea_generation" data-key="academicOption1">تولید ایده‌های تحقیقاتی نوآورانه</option>
+                                        <option value="paper_drafting" data-key="academicOption2">نگارش مقالات علمی</option>
+                                        <option value="patent_drafting" data-key="academicOption3">تهیه اسناد ثبت اختراع</option>
+                                        <option value="systematic_review" data-key="academicOption4">مرور سیستماتیک و متاآنالیز</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="academicTopic" data-key="academicFormLabelTopic">موضوع پژوهش</label>
+                                    <input type="text" id="academicTopic" data-key-placeholder="academicPlaceholderTopic" placeholder="مثال: کاربرد یادگیری عمیق در تصویربرداری پزشکی">
+                                </div>
+                                <div class="form-group">
+                                    <label for="academicDetails" data-key="academicFormLabelDetails">زمینه / جزئیات</label>
+                                    <textarea id="academicDetails" data-key-placeholder="academicPlaceholderDetails" placeholder="تمرکز خاص، داده‌های موجود یا فرضیات کلیدی خود را شرح دهید..."></textarea>
+                                </div>
+                                <div id="academicErrorDisplay"></div>
+                                <div class="button-group">
+                                    <button type="submit" id="generateAcademicBtn"><span data-key="generateAcademicButton">دریافت راهنمایی</span></button>
+                                    <button type="button" id="clearAcademicBtn" data-key="clearButton">پاک کردن</button>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="card output-card">
+                            <div id="academic-output-wrapper">
+                                <div id="academic-report-container">
+                                    <div class="placeholder-text">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l11 6 9-4.91V17h2V9M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>
+                                        <span data-key="placeholderAcademic">نتایج دستیار پژوهشی شما در اینجا نمایش داده می‌شود.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonials -->
+            <section class="page-section" style="background-color: #fff;">
+                <div class="container">
+                    <h2 class="section-title">مورد علاقه محققان و نوآوران</h2>
+                    <p style="text-align: center; margin-bottom: 2rem;">ببینید دیگران در مورد گتسبی چه می‌گویند</p>
+                    
+                    <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; color: #94a3b8; font-weight: 600; font-size: 1.1rem; margin-bottom: 3rem;">
+                        <span>دانشگاه تهران</span>
+                        <span>دانشگاه شریف</span>
+                        <span>پژوهشگاه ملی</span>
+                        <span>سازمان پژوهش و فناوری</span>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                        <!-- Review 1 -->
+                        <div style="padding: 2rem; background: #f8fafc; border-radius: 12px;">
+                            <p style="margin-bottom: 1.5rem; color: #334155;">"گتسبی ابزاری عالی برای تولید ایده‌های تحقیقاتی نوآورانه است. استفاده از این پلتفرم زمان تحقیق ما را به شکل قابل توجهی کاهش داده است."</p>
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <div style="width: 40px; height: 40px; background: #cbd5e1; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #475569; font-weight: 700;">د</div>
+                                <div>
+                                    <div style="font-weight: 600; color: #0f172a;">دکتر رضا احمدی</div>
+                                    <div style="font-size: 0.85rem; color: #64748b;">استاد دانشگاه تهران</div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Review 2 -->
+                        <div style="padding: 2rem; background: #f8fafc; border-radius: 12px;">
+                            <p style="margin-bottom: 1.5rem; color: #334155;">"قابلیت نگارش خودکار مقالات علمی با منابع معتبر، یکی از بهترین ویژگی‌های این سیستم است."</p>
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <div style="width: 40px; height: 40px; background: #cbd5e1; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #475569; font-weight: 700;">م</div>
+                                <div>
+                                    <div style="font-weight: 600; color: #0f172a;">مریم کریمی</div>
+                                    <div style="font-size: 0.85rem; color: #64748b;">محقق ارشد</div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Review 3 -->
+                        <div style="padding: 2rem; background: #f8fafc; border-radius: 12px;">
+                            <p style="margin-bottom: 1.5rem; color: #334155;">"تهیه اسناد ثبت اختراع با گتسبی بسیار سریع و حرفه‌ای است. به شدت توصیه می‌کنم."</p>
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <div style="width: 40px; height: 40px; background: #cbd5e1; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #475569; font-weight: 700;">ع</div>
+                                <div>
+                                    <div style="font-weight: 600; color: #0f172a;">علی محمدی</div>
+                                    <div style="font-size: 0.85rem; color: #64748b;">بنیانگذار استارتاپ</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pricing (Updated for Interactivity) -->
+            <section class="page-section">
+                <div class="container">
+                    <h2 class="section-title" data-key="pricingTitle">برنامه‌هایی که با نیازهای شما مطابقت دارد</h2>
+                    <p style="text-align: center; margin-bottom: 3rem; color: #64748b;" data-key="pricingSubtitle">قیمت‌گذاری شفاف بدون هزینه‌های پنهان. لغو در هر زمان. استفاده نامحدود ماهانه.</p>
+                    
+                    <div class="pricing-grid">
+                        <div class="pricing-card">
+                            <h3 data-key="planFreeTitle">رایگان</h3>
+                            <div class="price">$0<span data-key="periodAlways">/همیشه</span></div>
+                            <ul class="features-list">
+                                <li><span class="check-icon">✓</span> <span data-key="planFreeFeature1">5 ایده تحقیقاتی در ماه</span></li>
+                                <li><span class="check-icon">✓</span> <span data-key="planFreeFeature2">2 مقاله علمی در ماه</span></li>
+                                <li><span class="check-icon">✓</span> <span data-key="planFreeFeature3">دسترسی به مدل‌های پایه AI</span></li>
+                            </ul>
+                            <button class="pricing-btn btn-outline" id="btn-pricing-free" data-plan="free" data-key="planSubscribe">اشتراک</button>
+                        </div>
+                        <div class="pricing-card popular">
+                            <div style="position: absolute; top: -12px; right: 2rem; background: #3b82f6; color: white; padding: 0.25rem 1rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600;">محبوب</div>
+                            <h3 data-key="planProTitle">حرفه‌ای</h3>
+                            <div class="price">$19.99<span data-key="periodMo">/ماهانه</span></div>
+                            <ul class="features-list">
+                                <li><span class="check-icon">✓</span> <span data-key="planProFeature1">ایده‌های تحقیقاتی نامحدود</span></li>
+                                <li><span class="check-icon">✓</span> <span data-key="planProFeature2">مقالات علمی نامحدود</span></li>
+                                <li><span class="check-icon">✓</span> <span data-key="planProFeature3">نگارش اسناد اختراع</span></li>
+                                <li><span class="check-icon">✓</span> <span data-key="planProFeature4">دسترسی به مدل‌های پیشرفته AI</span></li>
+                            </ul>
+                            <button class="pricing-btn btn-fill" id="btn-pricing-pro" data-plan="pro" data-key="planSubscribe">اشتراک</button>
+                        </div>
+                        <div class="pricing-card">
+                            <h3 data-key="planEntTitle">سازمانی</h3>
+                            <div class="price" style="font-size: 1.5rem; margin-top: 1.5rem;" data-key="planEntPrice">تماس بگیرید</div>
+                            <ul class="features-list">
+                                <li><span class="check-icon">✓</span> <span data-key="planEntFeature1">تمام امکانات حرفه‌ای</span></li>
+                                <li><span class="check-icon">✓</span> <span data-key="planEntFeature2">مدیریت تیمی</span></li>
+                                <li><span class="check-icon">✓</span> <span data-key="planEntFeature3">API اختصاصی</span></li>
+                            </ul>
+                            <button class="pricing-btn btn-outline" id="btn-pricing-enterprise" data-plan="enterprise" data-key="planContactUs">تماس با ما</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ (Updated to Accordion) -->
+            <section class="page-section" style="background-color: #f8fafc;">
+                <div class="container">
+                    <h2 class="section-title" data-key="faqTitle">سوالات متداول</h2>
+                    <div id="faq-container" style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem;">
+                        <div class="card faq-card" style="padding: 1.5rem;">
+                            <div class="faq-header">
+                                <h4 style="margin-bottom: 0; color: #0f172a;" data-key="faq1Q">گتسبی چگونه کار می‌کند؟</h4>
+                                <div class="faq-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                                </div>
+                            </div>
+                            <div class="faq-answer">
+                                <p style="color: #475569; font-size: 0.95rem;" data-key="faq1A">گتسبی از مدل‌های پیشرفته هوش مصنوعی برای تحلیل داده‌ها و تولید محتوای علمی استفاده می‌کند. الگوریتم‌های ما با میلیون‌ها مقاله علمی آموزش دیده‌اند.</p>
+                            </div>
+                        </div>
+                        <div class="card faq-card" style="padding: 1.5rem;">
+                            <div class="faq-header">
+                                <h4 style="margin-bottom: 0; color: #0f172a;" data-key="faq2Q">آیا مقالات تولید شده قابل انتشار هستند؟</h4>
+                                <div class="faq-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                                </div>
+                            </div>
+                            <div class="faq-answer">
+                                <p style="color: #475569; font-size: 0.95rem;" data-key="faq2A">بله، اما پیشنهاد می‌شود همیشه قبل از ارسال، توسط یک متخصص انسانی بازبینی شوند تا از دقت علمی و مطابقت با استانداردهای مجله اطمینان حاصل شود.</p>
+                            </div>
+                        </div>
+                        <div class="card faq-card" style="padding: 1.5rem;">
+                            <div class="faq-header">
+                                <h4 style="margin-bottom: 0; color: #0f172a;" data-key="faq3Q">آیا از زبان فارسی پشتیبانی می‌کنید؟</h4>
+                                <div class="faq-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                                </div>
+                            </div>
+                            <div class="faq-answer">
+                                <p style="color: #475569; font-size: 0.95rem;" data-key="faq3A">بله، گتسبی به طور کامل از زبان فارسی برای ورودی و خروجی پشتیبانی می‌کند و برای متون علمی فارسی بهینه شده است.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- NEW PAGE: User Dashboard -->
+        <div id="page-dashboard" class="page-content hidden">
+            <div class="container">
+                <div class="dashboard-container">
+                    <!-- Sidebar -->
+                    <aside class="dashboard-sidebar">
+                        <div class="profile-card">
+                            <div class="profile-avatar">👤</div>
+                            <div class="profile-name" data-key="profileName">User</div>
+                            <div class="profile-role" data-key="profileRole">Researcher</div>
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <span class="stat-value" id="stat-generated">0</span>
+                                    <span class="stat-label" data-key="statGenerated">Generated</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-value" id="stat-saved">0</span>
+                                    <span class="stat-label" data-key="statSaved">Saved</span>
+                                </div>
+                            </div>
+                            <button class="btn-outline" style="width: 100%; margin-top: 1rem;" data-key="editProfileBtn">Edit Profile</button>
+                        </div>
+                        <div class="card" style="padding: 1.5rem;">
+                            <h4 style="margin-bottom: 1rem;" data-key="shortcutsTitle">Shortcuts</h4>
+                            <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.75rem;">
+                                <li><a href="#home" class="nav-link" style="color: var(--primary-color); text-decoration: none;">Find Grants</a></li>
+                                <li><a href="#gatsby" class="nav-link" style="color: var(--primary-color); text-decoration: none;">Draft Paper</a></li>
+                            </ul>
+                        </div>
+                    </aside>
+
+                    <!-- Main Content -->
+                    <main class="dashboard-main">
+                        <div class="card">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                                <h3 data-key="activityHistoryTitle">Recent Activity</h3>
+                                <button class="btn-outline" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;" id="clear-history-btn" data-key="clearHistoryBtn">Clear History</button>
+                            </div>
+                            <div id="dashboard-history-list" class="history-list">
+                                <!-- History items will be injected here -->
+                                <div class="placeholder-text">
+                                    <p data-key="noActivity">No recent activity found.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </main>
+                </div>
+            </div>
+        </div>
+        
+    </main>
+    <footer>
+        <div class="container">
+            <p data-key="footerText">&copy; ۲۰۲۵ FindExpert.ir - کلیه حقوق محفوظ است.</p>
+        </div>
+    </footer>
+    
+    <!-- Chatbot -->
+    <button id="chat-toggle-btn" aria-label="Open Chatbot">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg>
+    </button>
+    <div id="chat-container">
+        <div id="chat-header">
+            <h3 data-key="chatbotTitle">AI Assistant</h3>
+            <button id="chat-close-btn" aria-label="Close Chatbot">&times;</button>
+        </div>
+        <div id="chat-messages">
+            <!-- Messages will be appended here -->
+        </div>
+        <div id="chat-loading" style="display: none;">
+            <div class="typing-indicator"><span></span><span></span><span></span></div>
+        </div>
+        <form id="chat-form" action="javascript:void(0);">
+            <input type="text" id="chat-input" data-key-placeholder="chatPlaceholder" placeholder="Ask a question..." autocomplete="off">
+            <button type="submit" id="chat-send-btn" aria-label="Send Message">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+            </button>
+        </form>
+    </div>
+    
+    <!-- Search Modal -->
+    <div id="search-modal-overlay" class="hidden">
+        <div id="search-modal-container">
+            <div id="search-modal-header">
+                <h2 data-key="searchModal.title">AI Search</h2>
+                <button id="search-modal-close-btn">&times;</button>
+            </div>
+            <form id="search-modal-form" action="javascript:void(0);">
+                <input type="search" id="search-modal-input" data-key-placeholder="searchModal.placeholder" placeholder="Describe what you want to do...">
+                <button type="submit" id="search-modal-submit-btn">
+                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" style="width:20px; height:20px;"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                </button>
+            </form>
+            <div id="search-modal-content">
+                 <!-- This container will be dynamically filled -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Report Generator Modal -->
+    <div id="report-modal-overlay" class="hidden">
+        <div id="report-modal-container">
+            <div id="report-modal-header">
+                <h2 id="report-modal-title">Generate Report</h2>
+                <button id="report-modal-close-btn">&times;</button>
+            </div>
+            <div id="report-modal-body">
+                <textarea id="report-input" data-key-placeholder="reportGenInputPlaceholder" placeholder="Describe your project or scenario details here..."></textarea>
+                <button id="report-generate-btn" data-key="reportGenBtn">Generate Document</button>
+                <div id="report-output"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tool Viewer Modal (Newly Added for Books) -->
+    <div id="tool-modal-overlay" class="hidden">
+        <div id="tool-modal-container">
+            <div id="tool-modal-header">
+                <h2 id="tool-modal-title">Tool Name</h2>
+                <button id="tool-modal-close-btn">&times;</button>
+            </div>
+            <div id="tool-modal-body">
+                <!-- Tool: Uni Directory -->
+                <div id="tool-view-uni" class="tool-content hidden">
+                    <div class="main-grid">
+                        <div class="card form-card">
+                            <h2 data-key="uniToolFormTitle">Search University Information</h2>
+                            <p style="margin-bottom: 1.5rem;" data-key="uniToolFormSubtitle">Find detailed information about Iranian universities.</p>
+                            <form id="uni-form">
+                                <div class="form-group">
+                                    <label for="uniName" data-key="uniFormLabelName">University Name / Field</label>
+                                    <input type="text" id="uniName" data-key-placeholder="uniFormPlaceholderName" placeholder="e.g., University of Tehran">
+                                    <div class="example-tags">
+                                        <button type="button" class="example-tag-btn" data-target="uniName">Sharif University of Technology</button>
+                                        <button type="button" class="example-tag-btn" data-target="uniName">University of Tehran</button>
+                                    </div>
+                                </div>
+                                <div id="uniDirectoryErrorDisplay"></div>
+                                <div class="button-group">
+                                    <button type="submit" id="findUniSubmitBtn"><span data-key="findUniButton">Get Info</span></button>
+                                    <button type="button" id="clearUniBtn" data-key="clearButton">Clear</button>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="card output-card">
+                            <div id="uni-output-wrapper">
+                                <div id="uni-report-container">
+                                    <div class="placeholder-text">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l11 6 9-4.91V17h2V9M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>
+                                            <span data-key="placeholderUni">University details will appear here.</span>
+                                    </div>
+                                </div>
+                                <div class="export-buttons-group">
+                                    <button type="button" id="btn-export-word-uni" class="action-btn">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                                        <span data-key="downloadWord">Word</span>
+                                    </button>
+                                    <button type="button" id="btn-export-pdf-uni" class="action-btn">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
+                                        <span data-key="downloadPdf">PDF</span>
+                                    </button>
+                                    <button type="button" id="btn-export-email-uni" class="action-btn">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                                        <span data-key="sendEmail">Email</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tool: Grant Finder -->
+                <div id="tool-view-grant" class="tool-content hidden">
+                    <div class="main-grid">
+                        <div class="card form-card">
+                            <h2 data-key="tool2FormTitle">Find Environmental Grants</h2>
+                            <p style="margin-bottom: 1.5rem;" data-key="tool2FormSubtitle">Describe your project to find relevant funding opportunities.</p>
+                            <form id="grant-form">
+                                <div class="form-group">
+                                    <label for="grantTopic" data-key="grantFormLabelTopic">Project Area / Topic</label>
+                                    <input type="text" id="grantTopic" placeholder="e.g., Renewable Energy Solutions">
+                                    <div class="example-tags">
+                                        <button type="button" class="example-tag-btn" data-target="grantTopic">Solar Energy</button>
+                                        <button type="button" class="example-tag-btn" data-target="grantTopic">Water Conservation</button>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="grantDescription" data-key="grantFormLabelDescription">Project Description</label>
+                                    <textarea id="grantDescription" placeholder="Briefly describe your project's goals."></textarea>
+                                </div>
+                                <div id="grantFinderErrorDisplay"></div>
+                                <div class="button-group"><button type="submit" id="findGrantsSubmitBtn"><span data-key="findGrantsButton">Find Grants</span></button><button type="button" id="clearGrantsBtn" data-key="clearButton">Clear</button></div>
+                            </form>
+                        </div>
+                        <div class="card output-card">
+                            <div id="grant-output-wrapper">
+                                <div id="grant-report-container"><div class="placeholder-text"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg><span data-key="placeholderGrant">Results appear here.</span></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tool: RFP Finder -->
+                <div id="tool-view-rfp" class="tool-content hidden">
+                    <div class="main-grid">
+                        <div class="card form-card">
+                            <h2 data-key="tool3FormTitle">Find RFPs</h2>
+                            <p style="margin-bottom: 1.5rem;" data-key="tool3FormSubtitle">Find collaboration opportunities.</p>
+                            <form id="rfp-form">
+                                <div class="form-group">
+                                    <label for="rfpTopic" data-key="rfpFormLabelTopic">Expertise / Topic</label>
+                                    <input type="text" id="rfpTopic" data-key-placeholder="rfpFormPlaceholderTopic">
+                                </div>
+                                <div class="form-group"><label for="rfpDescription" data-key="rfpFormLabelDescription">Description</label><textarea id="rfpDescription"></textarea></div>
+                                <div id="rfpFinderErrorDisplay"></div>
+                                <div class="button-group"><button type="submit" id="findRfpsSubmitBtn"><span data-key="findRfpsButton">Find RFPs</span></button><button type="button" id="clearRfpsBtn" data-key="clearButton">Clear</button></div>
+                            </form>
+                        </div>
+                        <div class="card output-card">
+                            <div id="rfp-output-wrapper">
+                                <div id="rfp-report-container"><div class="placeholder-text"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg><span data-key="placeholderRfp">Results appear here.</span></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tool: Proposal Assistant -->
+                <div id="tool-view-proposal" class="tool-content hidden">
+                    <div class="main-grid">
+                        <div class="card form-card">
+                            <h2 data-key="tool1FormTitle">Draft Proposal</h2>
+                            <form id="doc-form">
+                                <div class="form-group"><label for="documentType" data-key="formLabelDocType">Section</label><select id="documentType"><option value="summary">Summary</option><option value="goals">Goals</option></select></div>
+                                <div class="form-group"><label for="topic" data-key="formLabelTopic">Title</label><input type="text" id="topic" value="Project X"></div>
+                                <div class="form-group"><label for="customInstructions" data-key="formLabelDescription">Overview</label><textarea id="customInstructions"></textarea></div>
+                                <div id="errorDisplay"></div>
+                                <div class="button-group"><button type="submit" id="generate-btn"><span data-key="generateButton">Draft</span></button><button type="button" id="clear-btn" data-key="clearButton">Clear</button></div>
+                            </form>
+                        </div>
+                        <div class="card output-card">
+                            <div id="generated-report-wrapper" style="position: relative;"><button id="copy-btn" data-key="copyButton">Copy</button><div id="generated-report"><div class="placeholder-text"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg><span data-key="placeholderGenerator">Draft will appear here.</span></div></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tool: Video Generator -->
+                <div id="tool-view-video" class="tool-content hidden">
+                    <div class="main-grid">
+                        <div class="card form-card">
+                            <h2 data-key="videoToolFormTitle">Create Video</h2>
+                            <form id="video-form">
+                                <div class="form-group"><label for="videoScenario" data-key="videoFormLabelScenario">Scenario</label><textarea id="videoScenario" rows="5"></textarea></div>
+                                <div id="videoFinderErrorDisplay"></div>
+                                <div class="button-group"><button type="submit" id="generateVideoBtn"><span data-key="generateVideoButton">Generate</span></button><button type="button" id="clearVideoBtn" data-key="clearButton">Clear</button></div>
+                            </form>
+                        </div>
+                        <div class="card output-card">
+                            <div id="video-output-wrapper">
+                                <div id="video-report-container"><div class="placeholder-text"><span data-key="placeholderVideo">Video appears here.</span></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
